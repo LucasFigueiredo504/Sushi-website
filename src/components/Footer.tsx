@@ -1,152 +1,260 @@
-import { motion } from "motion/react";
-import { Instagram, Facebook } from "lucide-react";
-import logo from "../assets/logo_text.png";
+import { Instagram, Facebook, Mail, MapPin, Phone, Clock } from "lucide-react";
 
-const NAV_LINKS = ["Sobre", "Galeria", "Avaliações", "Contato"] as const;
+const navLinks = ["Menu", "Yakisoba", "Sobre nós", "Reservar", "Gift Cards"];
 
-export function Footer() {
+const hours = [
+  { day: "Seg – Qui", time: "18h – 23h" },
+  { day: "Sex – Sáb", time: "18h – 00h" },
+  { day: "Domingo", time: "17h – 22h" },
+];
+
+export default function Footer() {
   return (
     <footer
-      className="relative overflow-hidden"
-      style={{ background: "var(--color-black)" }}
+      style={{
+        backgroundColor: "var(--color-black)",
+        borderTop: "1px solid var(--color-brand-dark)",
+      }}
     >
-      <div className="max-w-6xl mx-auto px-6 md:px-16 py-20 flex flex-col items-center gap-12">
-        {/* Nav links top */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="flex gap-8 md:gap-14"
-        >
-          {NAV_LINKS.map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase()}`}
-              className="text-[0.62rem] tracking-[.2em] uppercase transition-colors duration-200"
+      <div className="max-w-6xl mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
+        {/* Brand */}
+        <div className="md:col-span-1 flex flex-col gap-4">
+          <div>
+            <p
+              style={{
+                fontFamily: "var(--font-display)",
+                fontWeight: 800,
+                color: "var(--color-accent-lt)",
+                fontSize: "1.5rem",
+                letterSpacing: "0.04em",
+              }}
+            >
+              Murazaki
+            </p>
+            <p
               style={{
                 fontFamily: "var(--font-condensed)",
-                color: "rgba(237,232,213,0.35)",
+                fontWeight: 500,
+                color: "var(--color-sage-lt)",
+                fontSize: "0.7rem",
+                letterSpacing: "0.15em",
               }}
-              onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLElement).style.color =
-                  "rgba(237,232,213,0.85)")
-              }
-              onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLElement).style.color =
-                  "rgba(237,232,213,0.35)")
-              }
             >
-              {item}
-            </a>
-          ))}
-        </motion.div>
-
-        {/* Single divider line */}
-        <div
-          className="w-full h-px"
-          style={{ background: "rgba(255,255,255,0.06)" }}
-        />
-
-        {/* Big centered logo */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center gap-6"
-        >
-          <img
-            src={logo}
-            alt="Celeste"
-            className="w-[clamp(14rem,45vw,28rem)] object-contain opacity-80"
-          />
+              Sushi Premium
+            </p>
+          </div>
           <p
-            className="text-[0.78rem] tracking-[0.18em] uppercase text-center"
             style={{
-              fontFamily: "var(--font-condensed)",
-              color: "rgba(237,232,213,0.28)",
+              fontFamily: "var(--font-body)",
+              color: "var(--color-gray-500)",
+              fontSize: "0.88rem",
+              lineHeight: 1.7,
+              fontStyle: "italic",
             }}
           >
-            Idealizado pela chef, Esther
+            Culinária japonesa feita com carinho, enraizada na tradição.
           </p>
-        </motion.div>
-
-        {/* Single divider line */}
-        <div
-          className="w-full h-px"
-          style={{ background: "rgba(255,255,255,0.06)" }}
-        />
-
-        {/* Bottom bar — 3 equal cols so center is truly centered */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-3 items-center w-full gap-4"
-        >
-          {/* Social icons — left */}
-          <div className="flex gap-4 justify-start">
-            {[
-              { icon: Instagram, label: "Instagram" },
-              { icon: Facebook, label: "Facebook" },
-            ].map(({ icon: Icon, label }) => (
+          {/* Social icons */}
+          <div className="flex gap-3 mt-1">
+            {[Instagram, Facebook, Mail].map((Icon, i) => (
               <a
-                key={label}
+                key={i}
                 href="#"
-                aria-label={label}
-                className="transition-colors duration-200"
-                style={{ color: "rgba(237,232,213,0.28)" }}
+                style={{
+                  color: "var(--color-sage-lt)",
+                  transition: "color 0.2s",
+                  background: "rgba(255,255,255,0.05)",
+                  borderRadius: "var(--radius-md)",
+                  padding: "7px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
                 onMouseEnter={(e) =>
-                  ((e.currentTarget as HTMLElement).style.color =
-                    "var(--color-accent-lt)")
+                  (e.currentTarget.style.color = "var(--color-accent-lt)")
                 }
                 onMouseLeave={(e) =>
-                  ((e.currentTarget as HTMLElement).style.color =
-                    "rgba(237,232,213,0.28)")
+                  (e.currentTarget.style.color = "var(--color-sage-lt)")
                 }
               >
                 <Icon size={16} />
               </a>
             ))}
           </div>
+        </div>
 
-          {/* Copyright — center */}
+        {/* Navigation */}
+        <div className="flex flex-col gap-3">
           <p
-            className="text-[0.55rem] tracking-[0.16em] uppercase text-center"
             style={{
               fontFamily: "var(--font-condensed)",
-              color: "rgba(237,232,213,0.16)",
+              fontWeight: 600,
+              color: "var(--color-white)",
+              fontSize: "0.72rem",
+              letterSpacing: "0.15em",
+              marginBottom: "0.5rem",
             }}
           >
-            © {new Date().getFullYear()} Celeste o Restaurante
+            Navegar
           </p>
-
-          {/* Dev credit — right */}
-          <div className="flex justify-end">
+          {navLinks.map((l) => (
             <a
-              href="https://next-frontend-portifolio.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[0.55rem] tracking-[0.14em] uppercase transition-colors duration-200"
+              key={l}
+              href="#"
               style={{
                 fontFamily: "var(--font-condensed)",
-                color: "rgba(237,232,213,0.16)",
+                fontWeight: 400,
+                color: "var(--color-gray-500)",
+                fontSize: "0.92rem",
+                transition: "color 0.2s",
               }}
               onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLElement).style.color =
-                  "rgba(237,232,213,0.45)")
+                (e.currentTarget.style.color = "var(--color-accent-lt)")
               }
               onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLElement).style.color =
-                  "rgba(237,232,213,0.16)")
+                (e.currentTarget.style.color = "var(--color-gray-500)")
               }
             >
-              Desenvolvido por Lucas Figueiredo
+              {l}
             </a>
-          </div>
-        </motion.div>
+          ))}
+        </div>
+
+        {/* Hours */}
+        <div className="flex flex-col gap-3">
+          <p
+            style={{
+              fontFamily: "var(--font-condensed)",
+              fontWeight: 600,
+              color: "var(--color-white)",
+              fontSize: "0.72rem",
+              letterSpacing: "0.15em",
+              marginBottom: "0.5rem",
+            }}
+          >
+            <Clock
+              size={12}
+              style={{ display: "inline", marginRight: "6px" }}
+            />
+            Horários
+          </p>
+          {hours.map((h) => (
+            <div
+              key={h.day}
+              className="flex justify-between gap-4"
+              style={{ maxWidth: "200px" }}
+            >
+              <span
+                style={{
+                  fontFamily: "var(--font-condensed)",
+                  fontWeight: 500,
+                  color: "var(--color-gray-500)",
+                  fontSize: "0.85rem",
+                }}
+              >
+                {h.day}
+              </span>
+              <span
+                style={{
+                  fontFamily: "var(--font-body)",
+                  color: "var(--color-gray-300)",
+                  fontSize: "0.85rem",
+                }}
+              >
+                {h.time}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Contact */}
+        <div className="flex flex-col gap-4">
+          <p
+            style={{
+              fontFamily: "var(--font-condensed)",
+              fontWeight: 600,
+              color: "var(--color-white)",
+              fontSize: "0.72rem",
+              letterSpacing: "0.15em",
+              marginBottom: "0.5rem",
+            }}
+          >
+            Contato
+          </p>
+          {[
+            {
+              Icon: MapPin,
+              text: "Rua das Flores, 210\nSão Paulo – SP",
+            },
+            {
+              Icon: Phone,
+              text: "+55 (11) 9 9999-9999",
+            },
+            {
+              Icon: Mail,
+              text: "contato@murazaki.com.br",
+            },
+          ].map(({ Icon, text }) => (
+            <div key={text} className="flex gap-3 items-start">
+              <Icon
+                size={14}
+                style={{
+                  color: "var(--color-accent)",
+                  marginTop: "3px",
+                  flexShrink: 0,
+                }}
+              />
+              <span
+                style={{
+                  fontFamily: "var(--font-body)",
+                  color: "var(--color-gray-500)",
+                  fontSize: "0.88rem",
+                  lineHeight: 1.55,
+                  whiteSpace: "pre-line",
+                }}
+              >
+                {text}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Bottom bar */}
+      <div
+        style={{
+          borderTop: "1px solid var(--color-gray-700)",
+          padding: "1.2rem 2rem",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "0.5rem",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: "var(--font-condensed)",
+            fontWeight: 400,
+            color: "var(--color-gray-500)",
+            fontSize: "0.7rem",
+            letterSpacing: "0.06em",
+          }}
+        >
+          © {new Date().getFullYear()} Murazaki Sushi Premium. Todos os direitos
+          reservados.
+        </span>
+        <span
+          style={{
+            fontFamily: "var(--font-condensed)",
+            fontWeight: 400,
+            color: "var(--color-gray-500)",
+            fontSize: "0.7rem",
+            letterSpacing: "0.06em",
+          }}
+        >
+          Feito com precisão e carinho 🍣
+        </span>
       </div>
     </footer>
   );

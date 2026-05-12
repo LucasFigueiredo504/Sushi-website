@@ -1,106 +1,133 @@
-import logo_text from "../assets/logo_text.png";
-import bg from "../assets/bg_celest.jpg";
-import sun from "../assets/sun.svg";
-import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 
-const GOLD = "rgba(201,169,110,1)";
-const GOLD_FAINT = "rgba(201,169,110,0.15)";
-
-export function Hero() {
-  const containerRef = useRef<HTMLElement>(null);
+export default function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
-    target: containerRef,
+    target: sectionRef,
     offset: ["start start", "end start"],
   });
 
-  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "8%"]);
-  const overlayOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0.5]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
 
   return (
     <section
-      ref={containerRef}
-      className="relative min-h-screen overflow-hidden"
-      style={{ background: "#08090a" }}
+      ref={sectionRef}
+      id="hero"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-black"
     >
-      {/* ── PARALLAX PHOTO ─────────────────────────────── */}
+      {/* Background */}
       <motion.div
-        className="absolute inset-0 w-full h-[115%] -top-[5%]"
-        style={{ y: imageY }}
-      >
-        <img
-          src={bg}
-          alt="Celeste o Restaurante"
-          className="w-full h-full object-cover object-center"
-        />
-      </motion.div>
-
-      {/* ── VIGNETTE OVERLAY ───────────────────────────── */}
-      <motion.div
-        className="absolute inset-0"
         style={{
-          opacity: overlayOpacity,
-          background: `
-            radial-gradient(ellipse at center, transparent 10%, rgba(8,9,10,0.72) 100%),
-            linear-gradient(to bottom, rgba(8,9,10,0.5) 0%, rgba(8,9,10,0.2) 45%, rgba(8,9,10,0.75) 100%)
-          `,
+          y: bgY,
+          scale: bgScale,
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=1920&auto=format&fit=crop')",
+        }}
+        className="absolute inset-0 z-0 bg-cover bg-center"
+      />
+
+      {/* Vignette */}
+      <div
+        className="absolute inset-0 z-10"
+        style={{
+          background: `radial-gradient(circle at center, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.38) 45%, rgba(0,0,0,0.92) 100%), linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7))`,
         }}
       />
 
-      <img
-        src={sun}
-        alt=""
-        aria-hidden
-        className="absolute pointer-events-none opacity-60
-    -bottom-50 left-1/2 sm:-bottom-60 -translate-x-1/2 w-[500px]
-    md:-bottom-80 md:-left-80 md:translate-x-0 md:w-[800px]"
+      {/* Grain */}
+      <div
+        className="absolute inset-0 pointer-events-none z-10 opacity-20"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E\")",
+        }}
       />
 
-      {/* ── MAIN CONTENT ────────────────────────────────── */}
-      <motion.div
-        className="relative z-10 min-h-screen flex flex-col items-center justify-center gap-7"
-        style={{ y: contentY }}
-      >
-        {/* Logo */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.6, delay: 0.7, ease: "easeOut" }}
-          style={{ filter: `drop-shadow(0 0 40px ${GOLD_FAINT})` }}
+      {/* Content */}
+      <div className="relative z-20 text-center px-6 flex flex-col items-center">
+        {/* Eyebrow */}
+        <motion.p
+          initial={{ opacity: 0, y: -16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="font-condensed text-[0.8rem] font-medium tracking-[0.15em] uppercase text-white/60 mb-6"
         >
-          <img
-            src={logo_text}
-            alt="Celeste o Restaurante"
-            className="w-[clamp(16rem,52vw,32rem)]"
-            style={{ filter: "brightness(1.08) sepia(0.15)" }}
-          />
-        </motion.div>
+          Sushi &amp; Yakisoba&nbsp;·&nbsp;Abaetetuba, PA
+        </motion.p>
 
-        {/* Divider with diamond */}
-        <motion.div
-          className="flex items-center gap-3"
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={{ scaleX: 1, opacity: 1 }}
-          transition={{ duration: 1.1, delay: 1, ease: [0.22, 1, 0.36, 1] }}
+        {/* Title */}
+        <motion.h1
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="font-display uppercase font-normal tracking-wide leading-none text-white text-[clamp(3rem,8vw,8rem)]"
         >
-          <div
-            className="w-20 h-px"
-            style={{
-              background: `linear-gradient(to right, transparent, ${GOLD})`,
-            }}
-          />
-          <div
-            className="w-1.5 h-1.5 rotate-45 border"
-            style={{ borderColor: GOLD }}
-          />
-          <div
-            className="w-20 h-px"
-            style={{
-              background: `linear-gradient(to left, transparent, ${GOLD})`,
-            }}
-          />
+          Murazaki
+        </motion.h1>
+
+        {/* Subtitle */}
+        <motion.h2
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="font-condensed font-semibold tracking-[0.12em] mt-2 text-accent text-[clamp(1rem,2.5vw,1.8rem)]"
+        >
+          Sushi Premium
+        </motion.h2>
+
+        {/* Divider */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 0.7, delay: 0.75 }}
+          className="h-px w-48 my-8"
+          style={{
+            background:
+              "linear-gradient(to right, transparent, var(--color-accent), transparent)",
+          }}
+        />
+
+        {/* CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 1.1 }}
+          className="flex gap-4 flex-wrap justify-center"
+        >
+          <a
+            href="#menu"
+            className="font-condensed font-semibold text-[0.85rem] tracking-[0.08em] uppercase inline-flex items-center gap-2 bg-accent hover:bg-brand-mid text-white rounded-full px-9 py-3 transition-colors duration-200"
+          >
+            Ver Cardápio <ArrowRight size={14} />
+          </a>
+          <a
+            href="#about"
+            className="font-condensed font-medium text-[0.85rem] tracking-[0.08em] uppercase border border-sage text-white/60 hover:border-accent hover:text-accent-lt rounded-full px-9 py-3 transition-colors duration-200"
+          >
+            Nossa História
+          </a>
+        </motion.div>
+      </div>
+
+      {/* Scroll hint */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.6, duration: 0.6 }}
+        className="absolute bottom-10 flex flex-col items-center gap-2 z-20 text-sage-lt"
+      >
+        <span className="font-condensed text-[0.65rem] tracking-[0.2em]">
+          SCROLL
+        </span>
+        <motion.div
+          animate={{ y: [0, 6, 0] }}
+          transition={{ repeat: Infinity, duration: 1.5 }}
+        >
+          <ChevronDown size={16} />
         </motion.div>
       </motion.div>
     </section>
