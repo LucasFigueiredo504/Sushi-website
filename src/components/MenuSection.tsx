@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import FadeUp from "./FadeUp";
 import ink_stroke from "../assets/black_ink.svg";
 
@@ -18,7 +18,6 @@ const menuItems = [
   {
     name: "Veggie Tempura Maki",
     desc: "Sweet potato, shiitake, asparagus in light tempura batter",
-    price: "R$ 42",
     img: "https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&q=80",
   },
   {
@@ -31,33 +30,22 @@ const menuItems = [
 
 export default function MenuSection() {
   return (
-    <section
-      id="menu"
-      className="relative py-28 px-6"
-      style={{ backgroundColor: "#f4f4f5" }}
-    >
-      {/* Section header */}
-      <div className="text-center mb-20">
+    <section id="menu" className="relative py-28 px-6 bg-zinc-100">
+      {/* Header */}
+      <div className="text-center mb-16">
         <FadeUp>
           <p
-            style={{
-              fontFamily: "var(--font-condensed)",
-              fontWeight: 600,
-              color: "var(--color-brand-mid)",
-              fontSize: "0.75rem",
-              letterSpacing: "0.18em",
-              marginBottom: "0.8rem",
-            }}
+            className="font-condensed font-semibold text-[0.7rem] tracking-[0.2em] mb-3"
+            style={{ color: "var(--color-brand-mid)" }}
           >
             Seleção Especial
           </p>
           <h2
+            className="font-display font-black leading-none"
             style={{
-              fontFamily: "var(--font-display)",
-              fontWeight: 800,
               color: "var(--color-dark)",
-              fontSize: "clamp(2.2rem, 5vw, 4rem)",
-              letterSpacing: "0.01em",
+              fontSize: "clamp(2rem, 4vw, 3rem)",
+              letterSpacing: "-0.01em",
             }}
           >
             Nossos Favoritos
@@ -66,141 +54,69 @@ export default function MenuSection() {
             src={ink_stroke}
             alt=""
             aria-hidden="true"
-            className="w-32 mb-7 opacity-90 mx-auto"
+            className="w-28 opacity-90 mt-4 mx-auto"
           />
         </FadeUp>
       </div>
 
-      {/* Cards grid */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* Grid */}
+      <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
         {menuItems.map((item, i) => (
           <FadeUp key={item.name} delay={i * 0.12}>
-            <div
-              className="group relative flex flex-col overflow-hidden h-full"
-              style={{
-                background: "#ffffff",
-                border: "1px solid #e4e4e7",
-                borderRadius: "var(--radius-lg)",
-              }}
-            >
-              {/* Image */}
+            <div className="group flex flex-col items-center text-center">
+              {/* Image — taller aspect ratio for more visual presence */}
               <div
-                className="relative h-52 overflow-hidden flex-shrink-0"
-                style={{
-                  borderRadius: "var(--radius-lg) var(--radius-lg) 0 0",
-                }}
+                className="relative overflow-hidden w-full aspect-[3/4] mb-5 transition-transform duration-500 group-hover:scale-[1.02]"
+                style={{ borderRadius: "28px" }}
               >
                 <img
                   src={item.img}
                   alt={item.name}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(0,0,0,0.3) 0%, transparent 60%)",
-                  }}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
 
-              {/* Text */}
-              <div className="flex flex-col flex-1 p-5 gap-2">
+              {/* Title */}
+              <div className="flex items-center justify-center gap-2 mb-1 w-full">
                 <h3
+                  className="font-display font-black"
                   style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 700,
                     color: "var(--color-dark)",
-                    fontSize: "1.05rem",
-                    letterSpacing: "0.01em",
+                    fontSize: "clamp(0.95rem, 2vw, 1.15rem)",
+                    letterSpacing: "-0.01em",
+                    lineHeight: 1.2,
                   }}
                 >
                   {item.name}
                 </h3>
-                <p
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    color: "var(--color-gray-500)",
-                    fontSize: "0.85rem",
-                    lineHeight: 1.55,
-                    flex: 1,
-                    fontStyle: "italic",
-                  }}
-                >
-                  {item.desc}
-                </p>
-                <div className="flex items-center justify-between mt-3">
-                  <span
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontWeight: 700,
-                      color: "var(--color-brand-mid)",
-                      fontSize: "1.1rem",
-                    }}
-                  >
-                    {item.price}
-                  </span>
-                  <button
-                    style={{
-                      fontFamily: "var(--font-condensed)",
-                      fontWeight: 600,
-                      color: "var(--color-gray-500)",
-                      border: "1px solid #d4d4d8",
-                      fontSize: "0.72rem",
-                      letterSpacing: "0.08em",
-                      padding: "5px 14px",
-                      background: "transparent",
-                      cursor: "pointer",
-                      transition: "all 0.2s",
-                      borderRadius: "var(--radius-pill)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.background = "var(--color-accent)";
-                      e.currentTarget.style.color = "var(--color-white)";
-                      e.currentTarget.style.borderColor = "var(--color-accent)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.background = "transparent";
-                      e.currentTarget.style.color = "var(--color-gray-500)";
-                      e.currentTarget.style.borderColor = "#d4d4d8";
-                    }}
-                  >
-                    Adicionar
-                  </button>
-                </div>
               </div>
+
+              <p
+                className="font-body italic leading-relaxed"
+                style={{ color: "var(--color-sage)", fontSize: "0.82rem" }}
+              >
+                {item.desc}
+              </p>
             </div>
           </FadeUp>
         ))}
       </div>
 
-      {/* See full menu CTA */}
+      {/* CTA */}
       <FadeUp delay={0.4}>
-        <div className="flex justify-center mt-16">
+        <div className="flex justify-center mt-14">
           <a
-            href="#"
-            className="inline-flex items-center gap-3"
+            href="https://drive.google.com/file/d/13Hh4AYg0m_TCMPergZZMf9_btFw4rojF/view?usp=drivesdk"
+            target="blank"
+            className="font-condensed font-semibold text-[0.85rem] tracking-[0.1em] uppercase inline-flex items-center gap-2 border transition-all duration-200 hover:bg-accent hover:text-white hover:border-accent"
             style={{
-              fontFamily: "var(--font-condensed)",
-              fontWeight: 600,
               color: "var(--color-accent)",
-              border: "2px solid var(--color-accent)",
-              letterSpacing: "0.1em",
-              fontSize: "0.85rem",
-              padding: "0.9rem 3rem",
+              borderColor: "var(--color-accent)",
+              padding: "0.85rem 2.75rem",
               borderRadius: "var(--radius-pill)",
-              transition: "all 0.25s",
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.background = "var(--color-accent)";
-              e.currentTarget.style.color = "var(--color-white)";
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = "transparent";
-              e.currentTarget.style.color = "var(--color-accent)";
             }}
           >
-            Ver Cardápio Completo <ArrowRight size={14} />
+            Ver Cardápio Completo <ArrowUpRight size={14} />
           </a>
         </div>
       </FadeUp>

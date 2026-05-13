@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ChevronDown, ArrowRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+import logo from "../assets/logo_text.png";
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -54,82 +55,42 @@ export default function Hero() {
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="font-condensed text-[0.8rem] font-medium tracking-[0.15em] uppercase text-white/60 mb-6"
+          className="font-condensed text-[0.8rem] font-medium tracking-[0.15em] uppercase text-white/60 mb-4"
         >
           Sushi &amp; Yakisoba&nbsp;·&nbsp;Abaetetuba, PA
         </motion.p>
 
         {/* Title */}
-        <motion.h1
+        <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display uppercase font-normal tracking-wide leading-none text-white text-[clamp(3rem,8vw,8rem)]"
         >
-          Murazaki
-        </motion.h1>
+          <img
+            src={logo}
+            alt="Murazaki"
+            className="w-[clamp(14rem,30vw,36rem)] h-auto select-none"
+          />
+        </motion.div>
 
-        {/* Subtitle */}
-        <motion.h2
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="font-condensed font-semibold tracking-[0.12em] mt-2 text-accent text-[clamp(1rem,2.5vw,1.8rem)]"
-        >
-          Sushi Premium
-        </motion.h2>
-
-        {/* Divider */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: 0.7, delay: 0.75 }}
-          className="h-px w-48 my-8"
-          style={{
-            background:
-              "linear-gradient(to right, transparent, var(--color-accent), transparent)",
-          }}
-        />
-
-        {/* CTAs */}
+        {/* Arrow CTA */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 1.1 }}
-          className="flex gap-4 flex-wrap justify-center"
+          className="flex justify-center"
         >
-          <a
+          <motion.a
             href="#menu"
-            className="font-condensed font-semibold text-[0.85rem] tracking-[0.08em] uppercase inline-flex items-center gap-2 bg-accent hover:bg-brand-mid text-white rounded-full px-9 py-3 transition-colors duration-200"
+            aria-label="Ver cardápio"
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+            className="flex items-center justify-center w-12 h-12 rounded-full border border-white/25 text-white/70 hover:border-accent hover:text-accent hover:bg-accent/10 transition-colors duration-300"
           >
-            Ver Cardápio <ArrowRight size={14} />
-          </a>
-          <a
-            href="#about"
-            className="font-condensed font-medium text-[0.85rem] tracking-[0.08em] uppercase border border-sage text-white/60 hover:border-accent hover:text-accent-lt rounded-full px-9 py-3 transition-colors duration-200"
-          >
-            Nossa História
-          </a>
+            <ArrowDown size={16} />
+          </motion.a>
         </motion.div>
       </div>
-
-      {/* Scroll hint */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.6, duration: 0.6 }}
-        className="absolute bottom-10 flex flex-col items-center gap-2 z-20 text-sage-lt"
-      >
-        <span className="font-condensed text-[0.65rem] tracking-[0.2em]">
-          SCROLL
-        </span>
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-        >
-          <ChevronDown size={16} />
-        </motion.div>
-      </motion.div>
     </section>
   );
 }

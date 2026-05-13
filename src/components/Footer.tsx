@@ -1,203 +1,140 @@
-import { Instagram, Facebook, Mail, MapPin, Phone, Clock } from "lucide-react";
+import { Instagram, Facebook, Mail, MapPin, Phone } from "lucide-react";
+import logo from "../assets/logo_text.png";
 
-const navLinks = ["Menu", "Yakisoba", "Sobre nós", "Reservar", "Gift Cards"];
+const navLinks = [
+  { label: "Menu", href: "#menu" },
+  { label: "Yakisoba", href: "#yakisoba" },
+  { label: "Sobre nós", href: "#about" },
+  { label: "Faça seu pedido", href: "#reserva" },
+];
 
-const hours = [
-  { day: "Seg – Qui", time: "18h – 23h" },
-  { day: "Sex – Sáb", time: "18h – 00h" },
-  { day: "Domingo", time: "17h – 22h" },
+const socials = [
+  { Icon: Instagram, href: "#", label: "Instagram" },
+  { Icon: Facebook, href: "#", label: "Facebook" },
+  { Icon: Mail, href: "mailto:contato@murazaki.com.br", label: "Email" },
 ];
 
 export default function Footer() {
   return (
     <footer
-      style={{
-        backgroundColor: "var(--color-black)",
-        borderTop: "1px solid var(--color-brand-dark)",
-      }}
+      className="relative overflow-hidden"
+      style={{ backgroundColor: "var(--color-black)" }}
     >
-      <div className="max-w-6xl mx-auto px-8 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
-        {/* Brand */}
-        <div className="md:col-span-1 flex flex-col gap-4">
-          <div>
-            <p
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 800,
-                color: "var(--color-accent-lt)",
-                fontSize: "1.5rem",
-                letterSpacing: "0.04em",
-              }}
-            >
-              Murazaki
-            </p>
-            <p
-              style={{
-                fontFamily: "var(--font-condensed)",
-                fontWeight: 500,
-                color: "var(--color-sage-lt)",
-                fontSize: "0.7rem",
-                letterSpacing: "0.15em",
-              }}
-            >
-              Sushi Premium
-            </p>
-          </div>
-          <p
-            style={{
-              fontFamily: "var(--font-body)",
-              color: "var(--color-gray-500)",
-              fontSize: "0.88rem",
-              lineHeight: 1.7,
-              fontStyle: "italic",
-            }}
-          >
-            Culinária japonesa feita com carinho, enraizada na tradição.
-          </p>
+      {/* Large decorative kanji */}
+      <div
+        className="absolute right-0 bottom-0 pointer-events-none select-none font-display leading-none opacity-[0.03]"
+        style={{
+          fontSize: "clamp(18rem, 40vw, 36rem)",
+          color: "var(--color-accent)",
+          lineHeight: 1,
+          transform: "translate(10%, 20%)",
+        }}
+        aria-hidden="true"
+      >
+        鮨
+      </div>
+
+      {/* Main grid */}
+      <div className="relative max-w-6xl mx-auto px-8 pt-20 pb-12 grid grid-cols-1 md:grid-cols-12 gap-12">
+        {/* Brand column */}
+        <div className="md:col-span-4 flex flex-col gap-6">
+          <img
+            src={logo}
+            alt="Murazaki"
+            className="w-32 h-auto object-contain opacity-90"
+          />
+
           {/* Social icons */}
-          <div className="flex gap-3 mt-1">
-            {[Instagram, Facebook, Mail].map((Icon, i) => (
+          <div className="flex gap-2 mt-1">
+            {socials.map(({ Icon, href, label }) => (
               <a
-                key={i}
-                href="#"
+                key={label}
+                href={href}
+                aria-label={label}
+                className="group flex items-center justify-center w-9 h-9 transition-all duration-200"
                 style={{
-                  color: "var(--color-sage-lt)",
-                  transition: "color 0.2s",
-                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid var(--color-brand-dark)",
                   borderRadius: "var(--radius-md)",
-                  padding: "7px",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
+                  color: "var(--color-gray-300)",
                 }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.color = "var(--color-accent-lt)")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.color = "var(--color-sage-lt)")
-                }
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor =
+                    "var(--color-accent)";
+                  (e.currentTarget as HTMLElement).style.color =
+                    "var(--color-accent)";
+                  (e.currentTarget as HTMLElement).style.background =
+                    "rgba(var(--color-accent-rgb, 180,30,30), 0.08)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLElement).style.borderColor =
+                    "var(--color-brand-dark)";
+                  (e.currentTarget as HTMLElement).style.color =
+                    "var(--color-gray-300)";
+                  (e.currentTarget as HTMLElement).style.background =
+                    "transparent";
+                }}
               >
-                <Icon size={16} />
+                <Icon size={15} />
               </a>
             ))}
           </div>
         </div>
 
-        {/* Navigation */}
-        <div className="flex flex-col gap-3">
+        {/* Navigation column */}
+        <div className="md:col-span-2 md:col-start-6 flex flex-col gap-2">
           <p
+            className="font-condensed font-semibold mb-3"
             style={{
-              fontFamily: "var(--font-condensed)",
-              fontWeight: 600,
               color: "var(--color-white)",
-              fontSize: "0.72rem",
-              letterSpacing: "0.15em",
-              marginBottom: "0.5rem",
+              fontSize: "0.7rem",
+              letterSpacing: "0.18em",
             }}
           >
-            Navegar
+            NAVEGAR
           </p>
-          {navLinks.map((l) => (
+          {navLinks.map(({ label, href }) => (
             <a
-              key={l}
-              href="#"
+              key={label}
+              href={href}
+              className="group inline-flex items-center gap-1.5 transition-colors duration-200"
               style={{
                 fontFamily: "var(--font-condensed)",
                 fontWeight: 400,
-                color: "var(--color-gray-500)",
-                fontSize: "0.92rem",
-                transition: "color 0.2s",
+                color: "var(--color-gray-300)",
+                fontSize: "0.9rem",
               }}
               onMouseEnter={(e) =>
-                (e.currentTarget.style.color = "var(--color-accent-lt)")
+                (e.currentTarget.style.color = "var(--color-accent)")
               }
               onMouseLeave={(e) =>
-                (e.currentTarget.style.color = "var(--color-gray-500)")
+                (e.currentTarget.style.color = "var(--color-gray-300)")
               }
             >
-              {l}
+              {label}
             </a>
           ))}
         </div>
 
-        {/* Hours */}
-        <div className="flex flex-col gap-3">
+        {/* Contact column */}
+        <div className="md:col-span-2 md:col-start-9 flex flex-col gap-4">
           <p
+            className="font-condensed font-semibold mb-1"
             style={{
-              fontFamily: "var(--font-condensed)",
-              fontWeight: 600,
               color: "var(--color-white)",
-              fontSize: "0.72rem",
-              letterSpacing: "0.15em",
-              marginBottom: "0.5rem",
+              fontSize: "0.7rem",
+              letterSpacing: "0.18em",
             }}
           >
-            <Clock
-              size={12}
-              style={{ display: "inline", marginRight: "6px" }}
-            />
-            Horários
-          </p>
-          {hours.map((h) => (
-            <div
-              key={h.day}
-              className="flex justify-between gap-4"
-              style={{ maxWidth: "200px" }}
-            >
-              <span
-                style={{
-                  fontFamily: "var(--font-condensed)",
-                  fontWeight: 500,
-                  color: "var(--color-gray-500)",
-                  fontSize: "0.85rem",
-                }}
-              >
-                {h.day}
-              </span>
-              <span
-                style={{
-                  fontFamily: "var(--font-body)",
-                  color: "var(--color-gray-300)",
-                  fontSize: "0.85rem",
-                }}
-              >
-                {h.time}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Contact */}
-        <div className="flex flex-col gap-4">
-          <p
-            style={{
-              fontFamily: "var(--font-condensed)",
-              fontWeight: 600,
-              color: "var(--color-white)",
-              fontSize: "0.72rem",
-              letterSpacing: "0.15em",
-              marginBottom: "0.5rem",
-            }}
-          >
-            Contato
+            CONTATO
           </p>
           {[
-            {
-              Icon: MapPin,
-              text: "Rua das Flores, 210\nSão Paulo – SP",
-            },
-            {
-              Icon: Phone,
-              text: "+55 (11) 9 9999-9999",
-            },
-            {
-              Icon: Mail,
-              text: "contato@murazaki.com.br",
-            },
+            { Icon: MapPin, text: "Abaetetuba, PA\nBrasil" },
+            { Icon: Phone, text: "+55 (91) 9 9999-9999" },
+            { Icon: Mail, text: "contato@murazaki.com.br" },
           ].map(({ Icon, text }) => (
-            <div key={text} className="flex gap-3 items-start">
+            <div key={text} className="flex gap-2.5 items-start">
               <Icon
-                size={14}
+                size={13}
                 style={{
                   color: "var(--color-accent)",
                   marginTop: "3px",
@@ -207,9 +144,9 @@ export default function Footer() {
               <span
                 style={{
                   fontFamily: "var(--font-body)",
-                  color: "var(--color-gray-500)",
-                  fontSize: "0.88rem",
-                  lineHeight: 1.55,
+                  color: "var(--color-gray-300)",
+                  fontSize: "0.85rem",
+                  lineHeight: 1.6,
                   whiteSpace: "pre-line",
                 }}
               >
@@ -220,41 +157,50 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
+      {/* Divider */}
       <div
-        style={{
-          borderTop: "1px solid var(--color-gray-700)",
-          padding: "1.2rem 2rem",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "0.5rem",
-        }}
-      >
+        className="mx-8"
+        style={{ borderTop: "1px solid var(--color-brand-dark)" }}
+      />
+
+      {/* Bottom bar */}
+      <div className="max-w-6xl mx-auto px-8 py-5 flex flex-wrap items-center justify-between gap-3">
         <span
           style={{
             fontFamily: "var(--font-condensed)",
-            fontWeight: 400,
-            color: "var(--color-gray-500)",
+            color: "var(--color-gray-300)",
             fontSize: "0.7rem",
             letterSpacing: "0.06em",
           }}
         >
-          © {new Date().getFullYear()} Murazaki Sushi Premium. Todos os direitos
-          reservados.
+          © {new Date().getFullYear()} Murazaki Sushi Premium — Todos os
+          direitos reservados.
         </span>
-        <span
+
+        {/* Developer credit */}
+        <a
+          href="https://next-frontend-portifolio.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-1.5 transition-colors duration-200"
           style={{
             fontFamily: "var(--font-condensed)",
-            fontWeight: 400,
-            color: "var(--color-gray-500)",
+            color: "var(--color-gray-300)",
             fontSize: "0.7rem",
             letterSpacing: "0.06em",
           }}
+          onMouseEnter={(e) =>
+            (e.currentTarget.style.color = "var(--color-accent)")
+          }
+          onMouseLeave={(e) =>
+            (e.currentTarget.style.color = "var(--color-gray-300)")
+          }
         >
-          Feito com precisão e carinho 🍣
-        </span>
+          Desenvolvido por{" "}
+          <span style={{ color: "var(--color-accent-lt)" }}>
+            Lucas Figueiredo
+          </span>
+        </a>
       </div>
     </footer>
   );
