@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import logo from "../assets/logo_text.png";
 
 export default function Hero() {
@@ -35,7 +35,7 @@ export default function Hero() {
       <div
         className="absolute inset-0 z-10"
         style={{
-          background: `radial-gradient(circle at center, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.38) 45%, rgba(0,0,0,0.92) 100%), linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7))`,
+          background: `radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.05) 0%, rgba(0,0,0,0.45) 55%, rgba(0,0,0,0.93) 100%), linear-gradient(to right, rgba(0,0,0,0.15), rgba(0,0,0,0.72))`,
         }}
       />
 
@@ -49,46 +49,63 @@ export default function Hero() {
       />
 
       {/* Content */}
-      <div className="relative z-20 text-center px-6 flex flex-col items-center">
-        {/* Eyebrow */}
-        <motion.p
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          className="font-condensed text-[0.8rem] font-medium tracking-[0.15em] uppercase text-white/60 mb-4"
-        >
-          Sushi &amp; Yakisoba&nbsp;·&nbsp;Abaetetuba, PA
-        </motion.p>
+      <div className="relative z-20 px-6 sm:px-10 flex flex-col items-center w-full">
+        {/* Logo + subtitle */}
+        <div className="flex flex-col items-center">
+          {/* Logo */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.9,
+              delay: 0.35,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            <img
+              src={logo}
+              alt="Murazaki"
+              className="w-[clamp(13rem,26vw,32rem)] h-auto select-none"
+            />
+          </motion.div>
 
-        {/* Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <img
-            src={logo}
-            alt="Murazaki"
-            className="w-[clamp(14rem,30vw,36rem)] h-auto select-none"
-          />
-        </motion.div>
+          {/* Eyebrow */}
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.7,
+              delay: 0.65,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="w-full text-center font-condensed text-[0.75rem] font-medium tracking-[0.18em] uppercase text-white/50 mt-2 mb-10"
+          >
+            Sushi &amp; Yakisoba&nbsp;·&nbsp;Abaetetuba, PA
+          </motion.p>
+        </div>
 
-        {/* Arrow CTA */}
+        {/* CTA Buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.1 }}
-          className="flex justify-center"
+          transition={{ duration: 0.7, delay: 1.0 }}
+          className="flex flex-row items-center gap-3 sm:gap-4"
         >
-          <motion.a
+          {/* Primary — Fazer Pedido */}
+          <a
             href="#menu"
-            aria-label="Ver cardápio"
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-            className="flex items-center justify-center w-12 h-12 rounded-full border border-white/25 text-white/70 hover:border-accent hover:text-accent hover:bg-accent/10 transition-colors duration-300"
+            className="font-condensed font-semibold text-[0.82rem] tracking-[0.08em] rounded-full inline-flex items-center justify-center gap-2 bg-accent hover:bg-brand-mid text-white uppercase px-8 py-3.5 transition-colors duration-200 whitespace-nowrap"
           >
-            <ArrowDown size={16} />
-          </motion.a>
+            Fazer pedido <ArrowRight size={13} />
+          </a>
+
+          {/* Secondary — Sobre Nós */}
+          <a
+            href="#about"
+            className="font-condensed font-semibold text-[0.82rem] tracking-[0.08em] rounded-full inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white/70 text-white/80 hover:text-white uppercase px-8 py-3.5 transition-colors duration-200 whitespace-nowrap"
+          >
+            Sobre nós
+          </a>
         </motion.div>
       </div>
     </section>

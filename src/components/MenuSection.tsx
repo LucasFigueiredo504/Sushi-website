@@ -1,4 +1,6 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import FadeUp from "./FadeUp";
 import ink_stroke from "../assets/black_ink.svg";
 
@@ -26,13 +28,53 @@ const menuItems = [
     price: "R$ 110",
     img: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=600&q=80",
   },
+  {
+    name: "Omakase Nigiri (8 pcs)",
+    desc: "Chef's daily selection of premium fish on hand-pressed shari rice",
+    price: "R$ 110",
+    img: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=600&q=80",
+  },
+  {
+    name: "Omakase Nigiri (8 pcs)",
+    desc: "Chef's daily selection of premium fish on hand-pressed shari rice",
+    price: "R$ 110",
+    img: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=600&q=80",
+  },
 ];
 
+const ArrowBtn = ({
+  onClick,
+  label,
+  children,
+}: {
+  onClick: () => void;
+  label: string;
+  children: React.ReactNode;
+}) => (
+  <button
+    onClick={onClick}
+    aria-label={label}
+    className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-200 hover:bg-accent hover:text-white hover:border-accent flex-shrink-0"
+    style={{ borderColor: "var(--color-accent)", color: "var(--color-accent)" }}
+  >
+    {children}
+  </button>
+);
+
 export default function MenuSection() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: "start",
+    loop: true,
+    slidesToScroll: 1,
+  });
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+
   return (
-    <section id="menu" className="relative py-28 px-6 bg-zinc-100">
+    <section id="menu" className="relative py-28 bg-zinc-100 overflow-hidden">
       {/* Header */}
-      <div className="text-center mb-16">
+      <div className="text-center mb-16 px-6">
         <FadeUp>
           <p
             className="font-condensed font-semibold text-[0.7rem] tracking-[0.2em] mb-3"
@@ -59,52 +101,95 @@ export default function MenuSection() {
         </FadeUp>
       </div>
 
-      {/* Grid */}
-      <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-        {menuItems.map((item, i) => (
-          <FadeUp key={item.name} delay={i * 0.12}>
-            <div className="group flex flex-col items-center text-center">
-              {/* Image — taller aspect ratio for more visual presence */}
-              <div
-                className="relative overflow-hidden w-full aspect-[3/4] mb-5 transition-transform duration-500 group-hover:scale-[1.02]"
-                style={{ borderRadius: "28px" }}
-              >
-                <img
-                  src={item.img}
-                  alt={item.name}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-
-              {/* Title */}
-              <div className="flex items-center justify-center gap-2 mb-1 w-full">
-                <h3
-                  className="font-display font-black"
-                  style={{
-                    color: "var(--color-dark)",
-                    fontSize: "clamp(0.95rem, 2vw, 1.15rem)",
-                    letterSpacing: "-0.01em",
-                    lineHeight: 1.2,
-                  }}
-                >
-                  {item.name}
-                </h3>
-              </div>
-
-              <p
-                className="font-body italic leading-relaxed"
-                style={{ color: "var(--color-sage)", fontSize: "0.82rem" }}
-              >
-                {item.desc}
-              </p>
+      {/* Carousel — constrained to a max width so it never bloats on wide screens */}
+      <FadeUp delay={0.1}>
+        <div className="max-w-7xl mx-auto">
+          {/* Desktop: arrows on sides; Mobile: arrows below */}
+          <div className="relative flex items-center gap-4 px-4 md:px-10">
+            {/* Left arrow — desktop only */}
+            <div className="hidden md:flex">
+              <ArrowBtn onClick={scrollPrev} label="Anterior">
+                <ChevronLeft size={18} />
+              </ArrowBtn>
             </div>
-          </FadeUp>
-        ))}
-      </div>
+
+            {/* Embla viewport */}
+            <div ref={emblaRef} className="overflow-hidden min-w-0 flex-1">
+              <div className="flex gap-5">
+                {menuItems.map((item, i) => (
+                  <div
+                    key={i}
+                    // Fixed pixel widths on md+ so they don't grow with viewport
+                    className="flex-none w-[72vw] sm:w-[44vw] md:w-56 lg:w-64"
+                  >
+                    <div className="group flex flex-col items-center text-center">
+                      {/* Image */}
+                      <div
+                        className="relative overflow-hidden w-full aspect-[4/5] mb-5 transition-transform duration-500 group-hover:scale-[1.02]"
+                        style={{ borderRadius: "28px" }}
+                      >
+                        <img
+                          src={item.img}
+                          alt={item.name}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </div>
+
+                      <h3
+                        className="font-display font-black mb-1 text-base"
+                        style={{
+                          color: "var(--color-dark)",
+                          letterSpacing: "-0.01em",
+                          lineHeight: 1.2,
+                        }}
+                      >
+                        {item.name}
+                      </h3>
+
+                      <p
+                        className="font-body italic leading-relaxed text-[0.82rem]"
+                        style={{ color: "var(--color-sage)" }}
+                      >
+                        {item.desc}
+                      </p>
+
+                      {item.price && (
+                        <p
+                          className="font-condensed font-semibold mt-2 text-[0.85rem] tracking-wide"
+                          style={{ color: "var(--color-accent)" }}
+                        >
+                          {item.price}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right arrow — desktop only */}
+            <div className="hidden md:flex">
+              <ArrowBtn onClick={scrollNext} label="Próximo">
+                <ChevronRight size={18} />
+              </ArrowBtn>
+            </div>
+          </div>
+
+          {/* Mobile arrows — below carousel */}
+          <div className="flex md:hidden justify-center gap-3 mt-10">
+            <ArrowBtn onClick={scrollPrev} label="Anterior">
+              <ChevronLeft size={18} />
+            </ArrowBtn>
+            <ArrowBtn onClick={scrollNext} label="Próximo">
+              <ChevronRight size={18} />
+            </ArrowBtn>
+          </div>
+        </div>
+      </FadeUp>
 
       {/* CTA */}
       <FadeUp delay={0.4}>
-        <div className="flex justify-center mt-14">
+        <div className="flex justify-center mt-14 px-6">
           <a
             href="https://drive.google.com/file/d/13Hh4AYg0m_TCMPergZZMf9_btFw4rojF/view?usp=drivesdk"
             target="blank"
