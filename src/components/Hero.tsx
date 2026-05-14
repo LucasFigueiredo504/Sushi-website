@@ -1,16 +1,12 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowRight } from "lucide-react";
-import logo from "../assets/logo_text.png";
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "25%"]);
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
 
@@ -18,7 +14,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-black"
+      className="relative min-h-screen flex flex-col overflow-hidden bg-black"
     >
       {/* Background */}
       <motion.div
@@ -49,64 +45,146 @@ export default function Hero() {
       />
 
       {/* Content */}
-      <div className="relative z-20 px-6 sm:px-10 flex flex-col items-center w-full">
-        {/* Logo + subtitle */}
-        <div className="flex flex-col items-center">
-          {/* Logo */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.9,
-              delay: 0.35,
-              ease: [0.22, 1, 0.36, 1],
+      <div className="relative z-20 flex flex-col min-h-screen px-4 sm:px-10 pt-[6vh] pb-[8vh]">
+        {/* Desktop: Murazaki top-left + line */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="hidden sm:block mt-10"
+        >
+          <h1
+            className="uppercase font-display w-full"
+            style={{
+              fontSize: "clamp(3.5rem, 16vw, 14rem)",
+              letterSpacing: "-0.01em",
+              lineHeight: 1,
+              fontWeight: 500,
+              color: "#ff7a00",
             }}
           >
-            <img
-              src={logo}
-              alt="Murazaki"
-              className="w-[clamp(13rem,26vw,32rem)] h-auto select-none"
+            Murazaki
+          </h1>
+
+          {/* Desktop line — faded both sides with center glow */}
+          <motion.div
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ duration: 1.1, delay: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            style={{ originX: 0.5 }}
+            className="relative h-px w-1/2 mt-2 overflow-hidden mx-auto"
+            aria-hidden="true"
+          >
+            {/* Base gradient line */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to right, transparent 0%, #ff7a00 18%, #ffaa44 50%, #ff7a00 82%, transparent 100%)",
+              }}
+            />
+            {/* Center glow */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 40% 100% at 50% 50%, rgba(255,180,80,0.55) 0%, transparent 100%)",
+              }}
             />
           </motion.div>
+        </motion.div>
 
-          {/* Eyebrow */}
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
+        {/* Middle — always centered */}
+        <div className="flex-1 flex items-center justify-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: 0.7,
               delay: 0.65,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="w-full text-center font-condensed text-[0.75rem] font-medium tracking-[0.18em] uppercase text-white/50 mt-2 mb-10"
+            className="flex flex-col items-center text-center w-full"
           >
-            Sushi &amp; Yakisoba&nbsp;·&nbsp;Abaetetuba, PA
-          </motion.p>
+            {/* Murazaki — mobile only, centered above Sushi */}
+            <motion.span
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.9,
+                delay: 0.35,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="uppercase font-display block sm:hidden mb-1 text-center w-full"
+              style={{
+                fontSize: "clamp(2rem, 13vw, 4.5rem)",
+                letterSpacing: "-0.01em",
+                lineHeight: 1,
+                fontWeight: 500,
+                color: "#ff7a00",
+              }}
+            >
+              Murazaki
+            </motion.span>
+
+            {/* Mobile line — faded both sides, expands from center */}
+            <motion.div
+              initial={{ scaleX: 0, opacity: 0 }}
+              animate={{ scaleX: 1, opacity: 1 }}
+              transition={{
+                duration: 0.9,
+                delay: 0.75,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="block sm:hidden relative w-1/2 mb-4 h-px overflow-hidden mx-auto"
+              style={{ originX: 0.5 }}
+              aria-hidden="true"
+            >
+              {/* Base gradient line */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to right, transparent 0%, #ff7a00 22%, #ffaa44 50%, #ff7a00 78%, transparent 100%)",
+                }}
+              />
+              {/* Center glow */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 35% 100% at 50% 50%, rgba(255,180,80,0.5) 0%, transparent 100%)",
+                }}
+              />
+            </motion.div>
+
+            <span
+              className="text-accent italic uppercase"
+              style={{
+                fontFamily: "'Cormorant Garamond', serif",
+                fontWeight: 400,
+                fontSize: "clamp(2.5rem, 7vw, 8rem)",
+                letterSpacing: "0.06em",
+                lineHeight: 1,
+              }}
+            >
+              Sushi
+            </span>
+            <span
+              className="uppercase"
+              style={{
+                fontFamily: "'Cormorant Garamond', serif",
+                fontWeight: 300,
+                fontSize: "clamp(0.8rem, 3vw, 1.6rem)",
+                letterSpacing: "0.5em",
+                color: "rgba(232,224,208,0.65)",
+                marginTop: "0.2em",
+              }}
+            >
+              Premium
+            </span>
+          </motion.div>
         </div>
-
-        {/* CTA Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 1.0 }}
-          className="flex flex-row items-center gap-3 sm:gap-4"
-        >
-          {/* Primary — Fazer Pedido */}
-          <a
-            href="#menu"
-            className="font-condensed font-semibold text-[0.82rem] tracking-[0.08em] rounded-full inline-flex items-center justify-center gap-2 bg-accent hover:bg-brand-mid text-white uppercase px-8 py-3.5 transition-colors duration-200 whitespace-nowrap"
-          >
-            Fazer pedido <ArrowRight size={13} />
-          </a>
-
-          {/* Secondary — Sobre Nós */}
-          <a
-            href="#about"
-            className="font-condensed font-semibold text-[0.82rem] tracking-[0.08em] rounded-full inline-flex items-center justify-center gap-2 border border-white/30 hover:border-white/70 text-white/80 hover:text-white uppercase px-8 py-3.5 transition-colors duration-200 whitespace-nowrap"
-          >
-            Sobre nós
-          </a>
-        </motion.div>
       </div>
     </section>
   );

@@ -1,5 +1,7 @@
 import FadeUp from "./FadeUp";
 import ink_stroke from "../assets/black_ink.svg";
+import cuisine from "../assets/sushi_2.png";
+import sakura from "../assets/sakura.svg";
 
 export default function About() {
   return (
@@ -20,7 +22,7 @@ export default function About() {
         <FadeUp>
           <div className="relative">
             <img
-              src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=700&q=80"
+              src={cuisine}
               alt="Chef at work"
               className="w-full object-cover aspect-[3/4] grayscale-[20%] contrast-105 rounded-lg"
             />
@@ -62,17 +64,16 @@ export default function About() {
           />
 
           <p className="font-body text-gray-500 text-[1.05rem] leading-[1.8] italic mb-5">
-            Fundado em 2008 pelo chef Hiroshi Tanaka, o Murazaki nasceu de uma
-            única paixão: trazer a precisão do sushi estilo Edo ao Brasil, sem
-            abrir mão da qualidade.
+            Fundado em 2008 pelo chef Said, o Murazaki nasceu de uma única
+            paixão: trazer a culinária japonesa ao Brasil, sem abrir mão da
+            qualidade.
           </p>
 
           <p className="font-body text-gray-500 text-[0.98rem] leading-[1.8]">
             Cada peixe é selecionado diariamente de fornecedores de confiança em
-            São Paulo e importado do Japão duas vezes por semana. Nosso arroz é
-            temperado com uma mistura de três vinagres de arroz premium, e cada
-            peça é preparada com a mesma intenção dos mestres que vieram antes
-            de nós.
+            Belém. Nosso arroz é temperado com uma mistura de três vinagres de
+            arroz premium, e cada peça é preparada com a mesma intenção dos
+            mestres que vieram antes de nós.
           </p>
         </FadeUp>
       </div>
