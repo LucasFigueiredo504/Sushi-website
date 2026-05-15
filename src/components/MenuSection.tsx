@@ -58,13 +58,23 @@ const ArrowBtn = ({
   <button
     onClick={onClick}
     aria-label={label}
-    className="w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-200 hover:bg-accent hover:text-white hover:border-accent flex-shrink-0"
-    style={{
-      borderColor: "var(--color-accent)",
-      color: "var(--color-accent)",
-    }}
+    className="
+      group
+      w-10 h-10
+      rounded-full
+      border border-accent
+      flex items-center justify-center
+      text-accent
+      transition-all duration-200
+      hover:bg-accent hover:text-white hover:border-accent
+      hover:cursor-pointer
+      flex-shrink-0
+    "
   >
-    {children}
+    {/* Wrap icon so it inherits the button's text color via currentColor */}
+    <span className="text-current flex items-center justify-center">
+      {children}
+    </span>
   </button>
 );
 
@@ -92,17 +102,13 @@ export default function MenuSection() {
       {/* Header */}
       <div className="text-center mb-16 px-6">
         <FadeUp>
-          <p
-            className="font-condensed font-semibold text-[0.7rem] tracking-[0.2em] mb-3"
-            style={{ color: "var(--color-brand-mid)" }}
-          >
+          <p className="font-condensed font-semibold text-[0.7rem] tracking-[0.2em] mb-3 text-brand-mid">
             Seleção Especial
           </p>
 
           <h2
-            className="font-display font-black leading-none"
+            className="font-display font-black leading-none text-dark"
             style={{
-              color: "var(--color-dark)",
               fontSize: "clamp(2rem, 4vw, 3rem)",
               letterSpacing: "-0.01em",
             }}
@@ -148,49 +154,31 @@ export default function MenuSection() {
                   >
                     <div className="group flex flex-col items-center text-center">
                       {/* Image */}
-                      <div
-                        className="relative overflow-hidden w-full aspect-[4/5] mb-5"
-                        style={{
-                          borderRadius: "28px",
-                        }}
-                      >
+                      <div className="relative overflow-hidden w-full aspect-[4/5] mb-5 rounded-[28px]">
                         <img
                           src={item.img}
                           alt={item.name}
                           className="
-                            w-full
-                            h-full
-                            object-cover
-                            transition-transform
-                            duration-700
+                            w-full h-full object-cover
+                            transition-transform duration-700
                             group-hover:scale-105
                           "
                         />
                       </div>
 
                       <h3
-                        className="font-display font-black mb-1 text-base"
-                        style={{
-                          color: "var(--color-dark)",
-                          letterSpacing: "-0.01em",
-                          lineHeight: 1.2,
-                        }}
+                        className="font-display font-black mb-1 text-base text-dark"
+                        style={{ letterSpacing: "-0.01em", lineHeight: 1.2 }}
                       >
                         {item.name}
                       </h3>
 
-                      <p
-                        className="font-body italic leading-relaxed text-[0.82rem]"
-                        style={{ color: "var(--color-sage)" }}
-                      >
+                      <p className="font-body italic leading-relaxed text-[0.82rem] text-sage">
                         {item.desc}
                       </p>
 
                       {item.price && (
-                        <p
-                          className="font-condensed font-semibold mt-2 text-[0.85rem] tracking-wide"
-                          style={{ color: "var(--color-accent)" }}
-                        >
+                        <p className="font-condensed font-semibold mt-2 text-[0.85rem] tracking-wide text-accent">
                           {item.price}
                         </p>
                       )}
@@ -238,18 +226,12 @@ export default function MenuSection() {
               inline-flex
               items-center
               gap-2
-              border
-              transition-all
-              duration-200
-              hover:bg-accent
-              hover:text-white
-              hover:border-accent
+              border border-accent
+              transition-all duration-200
+              hover:bg-accent hover:text-white hover:border-accent
+              px-[2.75rem] py-[0.85rem]
+              rounded-[var(--radius-pill)]
             "
-            style={{
-              borderColor: "var(--color-accent)",
-              padding: "0.85rem 2.75rem",
-              borderRadius: "var(--radius-pill)",
-            }}
           >
             Ver Cardápio Completo <ArrowUpRight size={14} />
           </a>

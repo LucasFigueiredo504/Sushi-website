@@ -1,8 +1,20 @@
 import { ArrowRight } from "lucide-react";
 import FadeUp from "./FadeUp";
 import ink_stroke from "../assets/orange_ink.svg";
+import { contacts } from "../lib/consts";
 
-const variants = [
+type Variant = {
+  label: string;
+  desc: string;
+  img: string;
+};
+
+type VariantCardProps = {
+  variant: Variant;
+  className?: string;
+};
+
+const variants: Variant[] = [
   {
     label: "Classic",
     desc: "Pork, cabbage, shiitake",
@@ -20,7 +32,7 @@ const variants = [
   },
 ];
 
-function VariantCard({ variant, className = "" }) {
+function VariantCard({ variant, className = "" }: VariantCardProps) {
   return (
     <div
       className={`group relative overflow-hidden rounded-[20px] cursor-pointer ${className}`}
@@ -30,11 +42,14 @@ function VariantCard({ variant, className = "" }) {
         alt={variant.label}
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
+
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+
       <div className="absolute bottom-4 left-4 right-4">
         <p className="font-condensed font-semibold text-[0.65rem] tracking-[0.1em] text-white/60 uppercase mb-1">
           {variant.desc}
         </p>
+
         <span className="font-display font-black text-white text-[1rem] leading-none">
           {variant.label}
         </span>
@@ -56,6 +71,7 @@ export default function YakisobaSection() {
             {/* Two stacked cards */}
             <div className="flex-1 flex flex-col gap-3 h-full">
               <VariantCard variant={variants[1]} className="flex-1" />
+
               <VariantCard variant={variants[2]} className="flex-1" />
             </div>
           </div>
@@ -88,16 +104,20 @@ export default function YakisobaSection() {
             />
 
             <p className="font-body italic text-[1.05rem] leading-[1.75] text-gray-300 mb-4">
-              Macarrão de trigo frito em ferro quente, com pernil braseado,
-              repolho napa, shiitake e nosso molho tare de 48 horas.
+              Prove as yakisobas da nossa Yakihouse, com ingredientes frescos e
+              muito sabor.
             </p>
+
             <p className="font-body text-[0.98rem] leading-[1.7] text-gray-300 mb-8">
               Disponível em três versões: Classic, Frutos do Mar (camarão, lula
               & vieira) e Vegetariano. Todos finalizados com aonori, benishoga e
               kewpie.
             </p>
+
             <a
-              href="#"
+              href={`https://wa.me/${contacts.wpp}`}
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-condensed font-semibold text-[0.82rem] tracking-[0.08em] rounded-full inline-flex items-center gap-2 bg-accent hover:bg-brand-mid text-white uppercase px-10 py-3.5 w-fit transition-colors duration-200"
             >
               Faça seu pedido <ArrowRight size={13} />

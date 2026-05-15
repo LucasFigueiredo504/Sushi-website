@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import logo from "../assets/logo_text.png";
+import { contacts } from "../lib/consts";
 
 const NAV_LINKS = ["Menu", "Yakihouse", "Sobre"] as const;
 
@@ -96,7 +97,7 @@ export function Navbar() {
             transition={{ duration: 0.4, delay: 0.2 + NAV_LINKS.length * 0.08 }}
           >
             <a
-              href="#reserva"
+              href={`https://wa.me/${contacts.wpp}`}
               style={{
                 fontFamily: "var(--font-condensed)",
                 fontSize: "0.82rem",
@@ -167,7 +168,8 @@ export function Navbar() {
             ))}
             <div className="px-8 py-6">
               <a
-                href="#reserva"
+                href={`https://wa.me/${contacts.wpp}`}
+                target="_blank"
                 onClick={() => setMenuOpen(false)}
                 style={{
                   fontFamily: "var(--font-condensed)",

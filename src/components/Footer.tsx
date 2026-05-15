@@ -1,36 +1,41 @@
 import { Instagram, Facebook, Mail, MapPin, Phone } from "lucide-react";
 import logo from "../assets/logo_text.png";
+import sakura from "../assets/sakura_orange.svg";
+import { contacts } from "../lib/consts";
 
 const navLinks = [
   { label: "Menu", href: "#menu" },
   { label: "Yakihouse", href: "#yakisoba" },
   { label: "Sobre nós", href: "#about" },
-  { label: "Faça seu pedido", href: "#reserva" },
+  {
+    label: "Faça seu pedido",
+    href: `https://wa.me/${contacts.wpp}`,
+    target: "_blank",
+  },
 ];
 
 const socials = [
-  { Icon: Instagram, href: "#", label: "Instagram" },
-  { Icon: Facebook, href: "#", label: "Facebook" },
-  { Icon: Mail, href: "mailto:contato@murazaki.com.br", label: "Email" },
+  { Icon: Instagram, href: contacts.instagram, label: "Instagram" },
+  { Icon: Facebook, href: contacts.facebook, label: "Facebook" },
+  { Icon: Mail, href: `mailto:${contacts.email}`, label: "Email" },
 ];
 
-const contacts = [
+const contact = [
   { Icon: MapPin, text: "Abaetetuba, PA\nBrasil" },
-  { Icon: Phone, text: "+55 (91) 9 9999-9999" },
+  { Icon: Phone, text: contacts.phone },
   { Icon: Mail, text: "contato@murazaki.com.br" },
 ];
 
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-black">
-      {/* Decorative kanji */}
-      <div
-        className="absolute right-0 bottom-0 pointer-events-none select-none font-display leading-none opacity-[0.03] text-accent translate-x-[10%] translate-y-[20%]"
-        style={{ fontSize: "clamp(18rem, 40vw, 36rem)" }}
+      {/* Decorative sakura */}
+      <img
+        src={sakura}
+        alt=""
         aria-hidden="true"
-      >
-        鮨
-      </div>
+        className="absolute top-0 right-0 pointer-events-none select-none w-[clamp(10rem,50vw,32rem)] opacity-10 translate-x-[20%] -translate-y-[10%]"
+      />
 
       {/* Main grid */}
       <div className="relative max-w-6xl mx-auto px-8 pt-20 pb-12 grid grid-cols-1 md:grid-cols-12 gap-12">
@@ -42,7 +47,7 @@ export default function Footer() {
             className="w-32 h-auto object-contain opacity-90"
           />
 
-          <div className="flex gap-4">
+          <div className="flex gap-4 ml-4">
             {socials.map(({ Icon, href, label }) => (
               <a
                 key={label}
@@ -61,10 +66,12 @@ export default function Footer() {
           <p className="font-condensed font-semibold text-accent text-[0.65rem] tracking-[0.2em] mb-4">
             NAVEGAR
           </p>
-          {navLinks.map(({ label, href }) => (
+          {navLinks.map(({ label, href, target }) => (
             <a
               key={label}
               href={href}
+              target={target}
+              rel={target === "_blank" ? "noopener noreferrer" : undefined}
               className="font-condensed text-white/40 hover:text-white text-[0.9rem] transition-colors duration-200"
             >
               {label}
@@ -77,7 +84,7 @@ export default function Footer() {
           <p className="font-condensed font-semibold text-accent text-[0.65rem] tracking-[0.2em] mb-1">
             CONTATO
           </p>
-          {contacts.map(({ Icon, text }) => (
+          {contact.map(({ Icon, text }) => (
             <div key={text} className="flex gap-3 items-start">
               <Icon size={13} className="text-accent/70 mt-[3px] shrink-0" />
               <span className="font-body text-white/40 text-[0.85rem] leading-relaxed whitespace-pre-line">
@@ -98,14 +105,13 @@ export default function Footer() {
       />
 
       {/* Bottom bar */}
-      <div className="max-w-6xl mx-auto px-8 py-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="max-w-6xl mx-auto px-8 py-12 flex flex-wrap items-center justify-between gap-3">
         <span className="font-condensed text-white/25 text-[0.7rem] tracking-[0.06em]">
           © {new Date().getFullYear()} Murazaki Sushi Premium — Todos os
           direitos reservados.
         </span>
-
         <a
-          href="https://next-frontend-portifolio.vercel.app/"
+          href={contacts.portfolio}
           target="_blank"
           rel="noopener noreferrer"
           className="font-condensed text-white/25 hover:text-white/50 text-[0.7rem] tracking-[0.06em] transition-colors duration-200"

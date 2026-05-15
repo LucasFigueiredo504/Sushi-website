@@ -1,7 +1,6 @@
 import FadeUp from "./FadeUp";
 import ink_stroke from "../assets/black_ink.svg";
 import cuisine from "../assets/sushi_2.png";
-import sakura from "../assets/sakura.svg";
 
 export default function About() {
   return (
@@ -64,7 +63,7 @@ export default function About() {
           />
 
           <p className="font-body text-gray-500 text-[1.05rem] leading-[1.8] italic mb-5">
-            Fundado em 2008 pelo chef Said, o Murazaki nasceu de uma única
+            Fundado em 2016 pelo chef Said, o Murazaki nasceu de uma única
             paixão: trazer a culinária japonesa ao Brasil, sem abrir mão da
             qualidade.
           </p>
