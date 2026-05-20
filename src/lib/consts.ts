@@ -1,8 +1,8 @@
 export const contacts = {
-  phone: "(91) 9 0000-0000",
+  phone: "(91) 9 8058-8201",
   email: "contato@murazaki.com.br",
   instagram: "https://www.instagram.com/murazaki_sushi_premium/",
-  wpp: "91900000000",
+  wpp: "91980588201",
   facebook: "https://www.facebook.com",
   portfolio: "https://next-frontend-portifolio.vercel.app/",
 };

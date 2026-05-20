@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
+import { contacts } from "../lib/consts";
 
 export default function RootLayout() {
   const [atBottom, setAtBottom] = useState(false);
@@ -23,7 +24,7 @@ export default function RootLayout() {
       </main>
 
       <a
-        href="https://wa.me/91900000000"
+        href={`https://wa.me/${contacts.wpp}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Fale conosco no WhatsApp"
